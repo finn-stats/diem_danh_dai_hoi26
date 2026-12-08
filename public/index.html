@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c32">
+  <title>Đại hội Liên Chi hội Sinh viên khoa Toán - Thống kê 2026 | Check-in</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">Σ</div>
+        <div class="brand-copy">
+          <div class="brand-org">ĐOÀN - HỘI KHOA TOÁN - THỐNG KÊ</div>
+          <div class="brand-name">CONGRESS <span>CHECK-IN</span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="mode-chip" id="modeChip"><span class="pulse"></span><span>DEMO MODE</span></div>
+        <button class="icon-button" id="helpButton" title="Hướng dẫn nhanh" aria-label="Hướng dẫn nhanh">?</button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="page-heading">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> HỆ THỐNG ĐÓN TIẾP ĐẠI BIỂU</div>
+          <h1>Quản lý <em>đại biểu</em></h1>
+          <p class="page-subtitle">Quét mã QR để xác nhận hiện diện và cập nhật danh sách theo thời gian thực.</p>
+        </div>
+        <div class="event-meta">
+          <div class="event-meta-icon">✳</div>
+          <div>
+            <div class="event-meta-label">SỰ KIỆN</div>
+            <div class="event-meta-title" id="eventName">Đại hội đại biểu Đoàn - Hội</div>
+            <div class="event-meta-sub" id="eventDate">Khoa Toán - Thống kê</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Thống kê check-in">
+        <article class="stat-card stat-total">
+          <div class="stat-top"><span>TỔNG ĐẠI BIỂU</span><span class="stat-icon">◫</span></div>
+          <div class="stat-number" id="totalCount">08</div>
+          <div class="stat-foot">Trong danh sách đăng ký</div>
+        </article>
+        <article class="stat-card stat-checked">
+          <div class="stat-top"><span>ĐÃ HIỆN DIỆN</span><span class="stat-icon">✓</span></div>
+          <div class="stat-number" id="checkedCount">03</div>
+          <div class="stat-foot"><span class="status-dot green"></span>Đã xác nhận check-in</div>
+        </article>
+        <article class="stat-card stat-pending">
+          <div class="stat-top"><span>CHƯA ĐẾN</span><span class="stat-icon">◷</span></div>
+          <div class="stat-number" id="pendingCount">05</div>
+          <div class="stat-foot">Đang chờ xác nhận</div>
+        </article>
+        <article class="stat-card stat-rate">
+          <div class="stat-top"><span>TỶ LỆ HIỆN DIỆN</span><span class="stat-icon">⌁</span></div>
+          <div class="stat-number"><span id="attendanceRate">38</span><small>%</small></div>
+          <div class="rate-track"><div class="rate-fill" id="rateFill" style="width:38%"></div></div>
+        </article>
+      </section>
+
+      <section class="workspace-grid">
+        <article class="panel scanner-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">01 / CHECK-IN</div>
+              <h2>Quét mã đại biểu</h2>
+            </div>
+            <span class="live-indicator"><span></span> SẴN SÀNG</span>
+          </div>
+
+          <div class="scanner-frame" id="scannerFrame">
+            <div class="scanner-placeholder" id="scannerPlaceholder">
+              <div class="scan-corners"><i></i><i></i><i></i><i></i></div>
+              <div class="qr-illustration"><span></span><span></span><span></span><span></span><b>Σ</b></div>
+              <div class="scanner-prompt">Đưa mã QR vào khung quét</div>
+              <div class="scanner-hint">Camera sẽ tự động nhận diện mã đại biểu</div>
+            </div>
+            <div id="reader" class="reader" aria-label="Camera quét QR"></div>
+            <div class="scan-status" id="scanStatus">Camera chưa được khởi động</div>
+          </div>
+
+          <div class="scanner-actions">
+            <button class="button button-primary" id="startScanButton"><span class="button-icon">▦</span> Bật camera quét</button>
+            <button class="button button-ghost" id="stopScanButton" disabled>Dừng camera</button>
+          </div>
+
+          <div class="manual-divider"><span>HOẶC NHẬP MÃ THỦ CÔNG</span></div>
+          <form class="manual-form" id="manualForm">
+            <div class="input-wrap">
+              <span class="input-prefix">#</span>
+              <input id="manualCode" type="text" autocomplete="off" placeholder="Nhập QR token hoặc mã đại biểu...">
+            </div>
+            <button class="button button-dark" type="submit">Xác nhận <span>→</span></button>
+          </form>
+          <div class="scanner-footnote"><span class="secure-icon">▣</span> Mỗi mã chỉ được ghi nhận hiện diện một lần.</div>
+        </article>
+
+        <article class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <div class="panel-kicker">02 / KẾT QUẢ</div>
+              <h2>Thông tin đại biểu</h2>
+            </div>
+            <span class="result-count" id="lastScanLabel">CHƯA CÓ LƯỢT QUÉT</span>
+          </div>
+          <div class="result-empty" id="resultEmpty">
+            <div class="empty-symbol">⌑</div>
+            <h3>Chờ xác nhận đại biểu</h3>
+            <p>Thông tin đại biểu sẽ hiển thị tại đây sau khi quét QR hoặc nhập mã hợp lệ.</p>
+          </div>
+          <div class="result-content hidden" id="resultContent">
+            <div class="result-status" id="resultStatus"><span class="result-status-icon">✓</span><span>CHECK-IN THÀNH CÔNG</span></div>
+            <div class="delegate-avatar" id="delegateAvatar">NA</div>
+            <h3 class="delegate-name" id="delegateName">Nguyễn Văn A</h3>
+            <div class="delegate-id" id="delegateId">MÃ ĐẠI BIỂU · DB001</div>
+            <div class="delegate-details">
+              <div><span>ĐƠN VỊ</span><strong id="delegateUnit">Đơn vị 1</strong></div>
+              <div><span>CHỨC VỤ</span><strong id="delegatePosition">Đại biểu</strong></div>
+              <div><span>TƯ CÁCH</span><strong id="delegateType">Đại biểu chính thức</strong></div>
+              <div><span>THỜI GIAN</span><strong id="delegateTime">08:02:14</strong></div>
+            </div>
+            <div class="result-message" id="resultMessage">Đại biểu đã được ghi nhận hiện diện.</div>
+          </div>
+          <button class="button button-outline full-width" id="clearResultButton">Xóa kết quả hiển thị</button>
+        </article>
+      </section>
+
+      <section class="panel roster-panel">
+        <div class="roster-heading">
+          <div>
+            <div class="panel-kicker">03 / DANH SÁCH</div>
+            <h2>Danh sách đại biểu</h2>
+          </div>
+          <div class="roster-tools">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Tìm tên, mã, đơn vị..."></label>
+            <div class="filter-tabs" role="group" aria-label="Lọc danh sách">
+              <button class="filter-tab active" data-filter="all">Tất cả</button>
+              <button class="filter-tab" data-filter="checked">Đã đến</button>
+              <button class="filter-tab" data-filter="pending">Chưa đến</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>MÃ ĐẠI BIỂU</th><th>HỌ VÀ TÊN</th><th>ĐƠN VỊ</th><th>TƯ CÁCH</th><th>TRẠNG THÁI</th><th>THỜI GIAN</th></tr></thead>
+            <tbody id="delegateTableBody"></tbody>
+          </table>
+          <div class="table-empty hidden" id="tableEmpty">Không tìm thấy đại biểu phù hợp.</div>
+        </div>
+        <div class="table-footer"><span id="tableSummary">Hiển thị 8 đại biểu</span><span class="table-footer-note"><span class="status-dot green"></span>Đã hiện diện <span class="status-dot gray"></span>Chưa đến</span></div>
+      </section>
+
+      <footer class="app-footer">
+        <span>ĐOÀN - HỘI KHOA TOÁN - THỐNG KÊ</span>
+        <span>CONGRESS CHECK-IN <b>·</b> <span id="footerMode">DEMO / LOCAL DATA</span></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Đóng">×</button>
+      <div class="modal-mark">Σ</div>
+      <div class="panel-kicker">MÃ QR KIỂM THỬ</div>
+      <h2>Quét thử hệ thống</h2>
+      <p>Dùng điện thoại khác để quét mã này trên màn hình. Đây là QR mẫu, không phải mã đại biểu thật.</p>
+      <div class="demo-qr" id="demoQr"></div>
+      <div class="demo-token" id="demoToken">DEMO-QR-001</div>
+      <button class="button button-dark full-width" id="copyDemoToken">Sao chép mã thử</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="helpBackdrop">
+    <div class="modal-card help-card">
+      <button class="modal-close" id="helpClose" aria-label="Đóng">×</button>
+      <div class="panel-kicker">HƯỚNG DẪN NHANH</div>
+      <h2>Thử nghiệm app</h2>
+      <ol>
+        <li>Chọn <b>Bật camera quét</b> và cho phép trình duyệt truy cập camera.</li>
+        <li>Hoặc nhập một mã mẫu như <code>DEMO-QR-001</code> vào ô thủ công.</li>
+        <li>Dùng nút <b>QR thử nghiệm</b> (trong phần hướng dẫn) để hiển thị mã trên màn hình và quét bằng thiết bị khác.</li>
+        <li>Trong DEMO MODE, dữ liệu chỉ lưu trên trình duyệt hiện tại, không ghi vào Google Sheets.</li>
+      </ol>
+      <div class="notice-box">Khi kết nối dữ liệu thật, cần triển khai Netlify Function và cấu hình Google Apps Script theo README đi kèm.</div>
+      <button class="button button-dark full-width" id="helpShowQr">Hiển thị QR thử nghiệm</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
