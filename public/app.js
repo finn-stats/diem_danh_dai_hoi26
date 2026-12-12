@@ -3,7 +3,7 @@
  * Production: set DEMO_MODE=false and deploy the Netlify Function + Apps Script bridge.
  */
 const APP_CONFIG = {
-  DEMO_MODE: false,
+  DEMO_MODE: true,
   EVENT_NAME: 'Đại hội Liên Chi hội Sinh viên khoa Toán - Thống kê 2026',
   EVENT_SUBTITLE: 'Đoàn - Hội khoa Toán - Thống kê',
   API_PATH: '/.netlify/functions/api'
@@ -11,18 +11,19 @@ const APP_CONFIG = {
 
 const DEMO_KEY = 'congress_checkin_demo_v1';
 const demoSeed = [
-  {delegate_id:'DB001',full_name:'Nguyễn Minh Anh',unit:'Ban Chấp hành Liên chi Đoàn',position:'Bí thư',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-001',check_in_status:'CHECKED_IN',check_in_time:'08:02:14',checked_in_by:'Quầy 01'},
-  {delegate_id:'DB002',full_name:'Trần Quốc Bảo',unit:'Chi Đoàn Khoa Toán - Thống kê',position:'Đại biểu',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-002',check_in_status:'CHECKED_IN',check_in_time:'08:04:32',checked_in_by:'Quầy 01'},
-  {delegate_id:'DB003',full_name:'Lê Hoàng Phúc',unit:'Chi Hội Sinh viên',position:'Liên chi Hội trưởng',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-003',check_in_status:'CHECKED_IN',check_in_time:'08:06:08',checked_in_by:'Quầy 02'},
-  {delegate_id:'DB004',full_name:'Phạm Ngọc Hà',unit:'Lớp Toán tài chính K49',position:'Lớp trưởng',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-004',check_in_status:'PENDING',check_in_time:'',checked_in_by:''},
-  {delegate_id:'DB005',full_name:'Võ Nhật Nam',unit:'Lớp Toán kinh tế K49',position:'Đại biểu',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-005',check_in_status:'PENDING',check_in_time:'',checked_in_by:''},
-  {delegate_id:'DB006',full_name:'Đặng Thảo Vy',unit:'Ban Tổ chức',position:'Thành viên BTC',delegate_type:'Khách mời',qr_token:'DEMO-QR-006',check_in_status:'PENDING',check_in_time:'',checked_in_by:''},
-  {delegate_id:'DB007',full_name:'Bùi Gia Huy',unit:'Lớp Thống kê K49',position:'Đại biểu',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-007',check_in_status:'PENDING',check_in_time:'',checked_in_by:''},
-  {delegate_id:'DB008',full_name:'Ngô Khánh Linh',unit:'Ban Chấp hành Liên chi Đoàn',position:'Phó Bí thư',delegate_type:'Khách mời',qr_token:'DEMO-QR-008',check_in_status:'PENDING',check_in_time:'',checked_in_by:''}
+  {delegate_id:'DB001',full_name:'Nguyễn Minh Anh',unit:'Ban Chấp hành Liên chi Đoàn',position:'Bí thư',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-001',check_in_status:'CHECKED_IN',check_in_time:'08:02:14',checked_in_by:'Quầy 01',gender:'Nam',ethnicity:'Kinh',religion:'Không',date_of_birth:'14/03/2003'},
+  {delegate_id:'DB002',full_name:'Trần Quốc Bảo',unit:'Chi Đoàn Khoa Toán - Thống kê',position:'Đại biểu',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-002',check_in_status:'CHECKED_IN',check_in_time:'08:04:32',checked_in_by:'Quầy 01',gender:'Nam',ethnicity:'Kinh',religion:'Phật giáo',date_of_birth:'02/11/2004'},
+  {delegate_id:'DB003',full_name:'Lê Hoàng Phúc',unit:'Chi Hội Sinh viên',position:'Liên chi Hội trưởng',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-003',check_in_status:'CHECKED_IN',check_in_time:'08:06:08',checked_in_by:'Quầy 02',gender:'Nữ',ethnicity:'Tày',religion:'Không',date_of_birth:'22/07/2003'},
+  {delegate_id:'DB004',full_name:'Phạm Ngọc Hà',unit:'Lớp Toán tài chính K49',position:'Lớp trưởng',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-004',check_in_status:'PENDING',check_in_time:'',checked_in_by:'',gender:'Nữ',ethnicity:'Kinh',religion:'Công giáo',date_of_birth:'09/01/2005'},
+  {delegate_id:'DB005',full_name:'Võ Nhật Nam',unit:'Lớp Toán kinh tế K49',position:'Đại biểu',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-005',check_in_status:'PENDING',check_in_time:'',checked_in_by:'',gender:'Nam',ethnicity:'Kinh',religion:'Không',date_of_birth:'30/05/2004'},
+  {delegate_id:'DB006',full_name:'Đặng Thảo Vy',unit:'Ban Tổ chức',position:'Thành viên BTC',delegate_type:'Khách mời',qr_token:'DEMO-QR-006',check_in_status:'PENDING',check_in_time:'',checked_in_by:'',gender:'Nữ',ethnicity:'Kinh',religion:'Không',date_of_birth:'18/09/2002'},
+  {delegate_id:'DB007',full_name:'Bùi Gia Huy',unit:'Lớp Thống kê K49',position:'Đại biểu',delegate_type:'Đại biểu chính thức',qr_token:'DEMO-QR-007',check_in_status:'PENDING',check_in_time:'',checked_in_by:'',gender:'Nam',ethnicity:'Khmer',religion:'Phật giáo',date_of_birth:'05/02/2005'},
+  {delegate_id:'DB008',full_name:'Ngô Khánh Linh',unit:'Ban Chấp hành Liên chi Đoàn',position:'Phó Bí thư',delegate_type:'Khách mời',qr_token:'DEMO-QR-008',check_in_status:'PENDING',check_in_time:'',checked_in_by:'',gender:'Nữ',ethnicity:'Kinh',religion:'Không',date_of_birth:''}
 ];
 
 let delegates = [];
 let activeFilter = 'all';
+let verifyScope = 'registered'; // 'registered' = all Delegates rows, 'checked' = only CHECKED_IN rows
 let scanner = null;
 let scannerRunning = false;
 let toastTimer = null;
@@ -122,7 +123,114 @@ function renderTable(){
   $('tableEmpty').classList.toggle('hidden',rows.length!==0);
   $('tableSummary').textContent=`Hiển thị ${rows.length} / ${delegates.length} đại biểu`;
 }
-function render(){renderStats();renderTable();}
+// -----------------------------------------------------------------------------
+// Thẩm tra tư cách đại biểu — gender / ethnicity / religion / age statistics.
+// Reads gender, ethnicity, religion, date_of_birth off each delegate record.
+// Those fields come through as '' when the Delegates sheet doesn't have the
+// matching column yet — every function below treats '' as "no data".
+// -----------------------------------------------------------------------------
+function parseFlexibleDate(value){
+  if(!value) return null;
+  const s=String(value).trim();
+  let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(m) return new Date(+m[1],+m[2]-1,+m[3]);
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if(m) return new Date(+m[3],+m[2]-1,+m[1]);
+  const d=new Date(s);
+  return isNaN(d.getTime())?null:d;
+}
+function ageAsOf(dobValue, atDate){
+  const dob=parseFlexibleDate(dobValue);
+  if(!dob) return null;
+  let age=atDate.getFullYear()-dob.getFullYear();
+  const beforeBirthday=(atDate.getMonth()<dob.getMonth())||(atDate.getMonth()===dob.getMonth()&&atDate.getDate()<dob.getDate());
+  if(beforeBirthday) age--;
+  return age;
+}
+function normalizeGender(value){
+  const v=String(value||'').trim().toLocaleLowerCase('vi-VN');
+  if(!v) return 'unspecified';
+  if(v.includes('nữ')||v==='female'||v==='f') return 'female';
+  if(v.includes('nam')||v==='male'||v==='m') return 'male';
+  return 'other';
+}
+function isEthnicMinority(value){
+  const v=String(value||'').trim().toLocaleLowerCase('vi-VN');
+  return v!==''&&v!=='kinh';
+}
+function hasReligion(value){
+  const v=String(value||'').trim().toLocaleLowerCase('vi-VN');
+  return v!==''&&v!=='không'&&v!=='khong'&&v!=='none'&&v!=='không có';
+}
+function currentVerifyList(){
+  return verifyScope==='checked'
+    ? delegates.filter(d=>String(d.check_in_status).toUpperCase()==='CHECKED_IN')
+    : delegates;
+}
+function computeVerification(list){
+  const today=new Date();
+  const total=list.length;
+  let female=0,male=0,unspecifiedGender=0,ethnic=0,religion=0;
+  let oldest=null,youngest=null;
+  list.forEach(d=>{
+    const g=normalizeGender(d.gender);
+    if(g==='female')female++; else if(g==='male')male++; else unspecifiedGender++;
+    if(isEthnicMinority(d.ethnicity))ethnic++;
+    if(hasReligion(d.religion))religion++;
+    const age=ageAsOf(d.date_of_birth,today);
+    if(age!=null){
+      if(!oldest||age>oldest.age) oldest={delegate:d,age};
+      if(!youngest||age<youngest.age) youngest={delegate:d,age};
+    }
+  });
+  const pct=(n)=>total?Math.round(n/total*100):0;
+  return {total,female,male,unspecifiedGender,ethnic,religion,oldest,youngest,
+    femalePct:pct(female),malePct:pct(male),ethnicPct:pct(ethnic),religionPct:pct(religion)};
+}
+function renderVerification(){
+  const list=currentVerifyList();
+  const v=computeVerification(list);
+  $('vTotal').textContent=String(v.total);
+  $('vTotalFoot').textContent=verifyScope==='checked'
+    ? `Trên tổng số ${delegates.length} đại biểu đã đăng ký`
+    : 'Tổng số đại biểu đã đăng ký';
+  $('vFemale').textContent=`${v.female} (${v.femalePct}%)`;
+  $('vFemaleFoot').innerHTML=v.total&&v.femalePct<30
+    ? '<span class="warning-text">! Chưa đạt mức tối thiểu 30%</span>'
+    : 'Đã đạt mức tối thiểu 30%';
+  $('vMale').textContent=`${v.male} (${v.malePct}%)`;
+  $('vMaleFoot').textContent=`Chưa khai báo giới tính: ${v.unspecifiedGender}`;
+  $('vEthnic').textContent=`Dân tộc thiểu số: ${v.ethnic} (${v.ethnicPct}%)`;
+  $('vReligionFoot').textContent=`Tôn giáo: ${v.religion} (${v.religionPct}%)`;
+  $('vOldest').textContent=v.oldest
+    ? `${v.oldest.delegate.full_name} · ${v.oldest.age} tuổi`
+    : 'Chưa có dữ liệu ngày sinh của đại biểu trong nhóm đang chọn.';
+  $('vYoungest').textContent=v.youngest
+    ? `${v.youngest.delegate.full_name} · ${v.youngest.age} tuổi`
+    : 'Chưa có dữ liệu ngày sinh của đại biểu trong nhóm đang chọn.';
+}
+function buildVerificationReport(){
+  const list=currentVerifyList();
+  const v=computeVerification(list);
+  const scopeLabel=verifyScope==='checked'?'đại biểu đã check-in':'đại biểu đã đăng ký';
+  return [
+    'BIÊN BẢN THẨM TRA TƯ CÁCH ĐẠI BIỂU',
+    APP_CONFIG.EVENT_NAME,
+    `Tính đến ngày ${new Date().toLocaleDateString('vi-VN')}`,
+    '',
+    `Phạm vi thống kê: theo ${scopeLabel}`,
+    `Tổng số đại biểu: ${v.total}`,
+    `Đại biểu nữ: ${v.female} (${v.femalePct}%)${v.total&&v.femalePct<30?' — CHƯA đạt mức tối thiểu 30%':''}`,
+    `Đại biểu nam: ${v.male} (${v.malePct}%)`,
+    `Chưa khai báo giới tính: ${v.unspecifiedGender}`,
+    `Dân tộc thiểu số: ${v.ethnic} (${v.ethnicPct}%)`,
+    `Có tôn giáo: ${v.religion} (${v.religionPct}%)`,
+    `Đại biểu tuổi đời cao nhất: ${v.oldest?`${v.oldest.delegate.full_name} (${v.oldest.age} tuổi)`:'Chưa có dữ liệu ngày sinh'}`,
+    `Đại biểu tuổi đời thấp nhất: ${v.youngest?`${v.youngest.delegate.full_name} (${v.youngest.age} tuổi)`:'Chưa có dữ liệu ngày sinh'}`
+  ].join('\n');
+}
+
+function render(){renderStats();renderTable();renderVerification();}
 
 function displayResult(delegate, kind, message){
   latestScanned=delegate;
@@ -225,6 +333,14 @@ function attachEvents(){
   $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeQrModal();});
   $('helpBackdrop').addEventListener('click',e=>{if(e.target===$('helpBackdrop'))closeHelp();});
   $('helpShowQr').addEventListener('click',()=>{closeHelp();openQrModal();});
+  document.querySelectorAll('.verify-tab').forEach(btn=>btn.addEventListener('click',()=>{
+    verifyScope=btn.dataset.scope;document.querySelectorAll('.verify-tab').forEach(b=>b.classList.toggle('active',b===btn));renderVerification();
+  }));
+  $('copyReportButton').addEventListener('click',async()=>{
+    const text=buildVerificationReport();
+    try{await navigator.clipboard.writeText(text);showToast('Đã sao chép biên bản thẩm tra.');}
+    catch{showToast('Trình duyệt chặn sao chép tự động — vui lòng copy thủ công.');}
+  });
   $('copyDemoToken').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('demoToken').textContent);showToast('Đã sao chép mã QR thử nghiệm.');}catch{showToast('Mã thử: '+$('demoToken').textContent);}});
 }
 
