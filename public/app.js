@@ -3,7 +3,7 @@
  * Production: set DEMO_MODE=false and deploy the Netlify Function + Apps Script bridge.
  */
 const APP_CONFIG = {
-  DEMO_MODE: true,
+  DEMO_MODE: false,
   EVENT_NAME: 'Đại hội Liên Chi hội Sinh viên khoa Toán - Thống kê 2026',
   EVENT_SUBTITLE: 'Đoàn - Hội khoa Toán - Thống kê',
   API_PATH: '/.netlify/functions/api'
