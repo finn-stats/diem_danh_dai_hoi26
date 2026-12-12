@@ -26,7 +26,11 @@ var FORM_HEADERS = {
   unit: ['Unit', 'Class', 'Đơn vị', 'Lớp', 'Đơn vị/Lớp', 'Chi đoàn/Lớp'],
   position: ['Position', 'Role', 'Chức vụ', 'Vai trò'],
   delegate_type: ['Delegate Type', 'Type', 'Tư cách', 'Tư cách đại biểu', 'Loại đại biểu'],
-  timestamp: ['Timestamp', 'Dấu thời gian', 'Thời gian gửi', 'Thời điểm gửi']
+  timestamp: ['Timestamp', 'Dấu thời gian', 'Thời gian gửi', 'Thời điểm gửi'],
+  gender: ['Gender', 'Giới tính'],
+  ethnicity: ['Ethnicity', 'Dân tộc'],
+  religion: ['Religion', 'Tôn giáo'],
+  date_of_birth: ['Date of Birth', 'DOB', 'Ngày sinh', 'tháng, ngày, năm sinh']
 };
 
 function onOpen() {
@@ -222,6 +226,10 @@ function importFormResponseRow_(sourceSheet, sourceRow) {
   var position = valueAt_(row, headerMap.position);
   var delegateType = valueAt_(row, headerMap.delegate_type) || 'Đại biểu chính thức';
   var timestamp = valueAt_(row, headerMap.timestamp);
+  var gender = valueAt_(row, headerMap.gender);
+  var ethnicity = valueAt_(row, headerMap.ethnicity);
+  var religion = valueAt_(row, headerMap.religion);
+  var dateOfBirth = valueAt_(row, headerMap.date_of_birth);
 
   if (!fullName || !email) {
     appendFormLog_(logSheet, sourceSheet.getSheetId(), sourceSheet.getName(), sourceRow, email, 'NEEDS_REVIEW', '', 'Thiếu họ tên hoặc email. Kiểm tra tiêu đề cột Google Form và phản hồi.');
@@ -279,6 +287,10 @@ function importFormResponseRow_(sourceSheet, sourceRow) {
   setByHeader_(newRow, masterIndex, 'qr_image_url', buildQrUrl_(token));
   setByHeader_(newRow, masterIndex, 'check_in_status', 'PENDING');
   setByHeader_(newRow, masterIndex, 'email_sent', false);
+  setByHeader_(newRow, masterIndex, 'gender', gender);
+  setByHeader_(newRow, masterIndex, 'ethnicity', ethnicity);
+  setByHeader_(newRow, masterIndex, 'religion', religion);
+  setByHeader_(newRow, masterIndex, 'date_of_birth', dateOfBirth);
   if (sharedEmailIds.length) {
     setByHeader_(newRow, masterIndex, 'notes', 'Email này cũng được dùng cho đại biểu: ' + sharedEmailIds.join(', ') + '. BTC kiểm tra người nhận email.');
   }
@@ -452,7 +464,13 @@ function headerIndex_(headers) {
     checked_in_by: ['checked_in_by', 'checked in by', 'người điểm danh', 'nhân viên điểm danh', 'người xác nhận'],
     email_sent: ['email_sent', 'email sent', 'đã gửi email', 'email đã gửi'],
     email_sent_at: ['email_sent_at', 'email sent at', 'thời gian gửi email'],
-    notes: ['notes', 'ghi chú']
+    notes: ['notes', 'ghi chú'],
+    // Optional demographic fields used by the credentials-committee (thẩm tra tư cách đại biểu) stats panel.
+    // These are NOT in the "required" list anywhere, so sheets without them keep working unchanged.
+    gender: ['gender', 'giới tính'],
+    ethnicity: ['ethnicity', 'dân tộc'],
+    religion: ['religion', 'tôn giáo'],
+    date_of_birth: ['date_of_birth', 'date of birth', 'dob', 'ngày sinh', 'tháng, ngày, năm sinh', 'tháng ngày năm sinh']
   };
   var normalized = headers.map(normalizeHeader_);
   var result = {};
@@ -473,7 +491,12 @@ function toPublicDelegate_(row, idx) {
     delegate_type: String(row[idx.delegate_type] || ''),
     check_in_status: String(row[idx.check_in_status] || 'PENDING').trim().toUpperCase(),
     check_in_time: String(row[idx.check_in_time] || ''),
-    checked_in_by: String(row[idx.checked_in_by] || '')
+    checked_in_by: String(row[idx.checked_in_by] || ''),
+    // Optional — '' if the Delegates sheet doesn't have these columns yet.
+    gender: String(row[idx.gender] || ''),
+    ethnicity: String(row[idx.ethnicity] || ''),
+    religion: String(row[idx.religion] || ''),
+    date_of_birth: String(row[idx.date_of_birth] || '')
   };
 }
 
