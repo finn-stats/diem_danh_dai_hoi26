@@ -158,6 +158,57 @@
         <div class="table-footer"><span id="tableSummary">Hiển thị 8 đại biểu</span><span class="table-footer-note"><span class="status-dot green"></span>Đã hiện diện <span class="status-dot gray"></span>Chưa đến</span></div>
       </section>
 
+      <section class="panel verification-panel">
+        <div class="verification-heading">
+          <div>
+            <div class="panel-kicker">04 / THẨM TRA TƯ CÁCH ĐẠI BIỂU</div>
+            <h2>Thống kê thẩm tra đại biểu</h2>
+            <p class="verification-sub">Tự động tính tỷ lệ giới tính, dân tộc, tôn giáo và tuổi đời — chính xác đến hôm nay.</p>
+          </div>
+          <div class="verification-tools">
+            <div class="filter-tabs" role="group" aria-label="Phạm vi thống kê">
+              <button class="filter-tab verify-tab active" data-scope="registered">Theo ĐB đã đăng ký</button>
+              <button class="filter-tab verify-tab" data-scope="checked">Theo ĐB đã check-in</button>
+            </div>
+            <button class="button button-outline" id="copyReportButton"><span class="button-icon">▤</span> Sao chép biên bản thẩm tra</button>
+          </div>
+        </div>
+
+        <div class="verify-grid">
+          <article class="stat-card">
+            <div class="stat-top"><span>TỔNG SỐ ĐẠI BIỂU</span><span class="stat-icon">◫</span></div>
+            <div class="stat-number" id="vTotal">0</div>
+            <div class="stat-foot" id="vTotalFoot">—</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>ĐẠI BIỂU NỮ (TỐI THIỂU 30%)</span><span class="stat-icon">♀</span></div>
+            <div class="stat-number" id="vFemale">0</div>
+            <div class="stat-foot" id="vFemaleFoot">—</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>ĐẠI BIỂU NAM</span><span class="stat-icon">♂</span></div>
+            <div class="stat-number" id="vMale">0</div>
+            <div class="stat-foot" id="vMaleFoot">—</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>DÂN TỘC THIỂU SỐ</span><span class="stat-icon">✦</span></div>
+            <div class="stat-number" id="vEthnic">0</div>
+            <div class="stat-foot" id="vReligionFoot">—</div>
+          </article>
+        </div>
+
+        <div class="verify-age-grid">
+          <article class="age-card age-oldest">
+            <div class="panel-kicker">ĐẠI BIỂU TUỔI ĐỜI CAO NHẤT</div>
+            <p id="vOldest">Chưa có dữ liệu ngày sinh của đại biểu trong nhóm đang chọn.</p>
+          </article>
+          <article class="age-card age-youngest">
+            <div class="panel-kicker">ĐẠI BIỂU TUỔI ĐỜI THẤP NHẤT</div>
+            <p id="vYoungest">Chưa có dữ liệu ngày sinh của đại biểu trong nhóm đang chọn.</p>
+          </article>
+        </div>
+      </section>
+
       <footer class="app-footer">
         <span>ĐOÀN - HỘI KHOA TOÁN - THỐNG KÊ</span>
         <span>CONGRESS CHECK-IN <b>·</b> <span id="footerMode">DEMO / LOCAL DATA</span></span>
